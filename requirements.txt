@@ -1,0 +1,23 @@
+# Keep crewai at version 0.130.0
+# Other package versions are flexible and can be changed
+# Only change crewai version if there are critical dependency conflicts that cannot be resolved by other means
+crewai==0.130.0
+crewai-tools==0.47.1
+
+# Web server
+fastapi==0.110.3
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# ── BUG-FIX 9: packages that were used in the code but missing from this file ──
+# python-dotenv  — load_dotenv() is called in tools.py and agents.py
+python-dotenv>=1.0.0
+# pypdf          — replaces the undefined 'Pdf' class in tools.py (BUG-FIX 5)
+pypdf>=4.0.0
+
+# ── Bonus: database integration ──────────────────────────────────────────────
+sqlalchemy>=2.0.0
+
+# ── Bonus: queue worker (Celery + Redis) ─────────────────────────────────────
+celery[redis]>=5.3.0
+redis>=5.0.0
